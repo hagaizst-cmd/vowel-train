@@ -6,8 +6,8 @@
 <title>Who is playing?</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234dbde6'/%3E%3Cpath d='M8 24h26V12h18v34H8z' fill='%23d8352e'/%3E%3Cpath d='M38 17h10v10H38z' fill='%23fff'/%3E%3Ccircle cx='19' cy='48' r='8' fill='%231d2a57'/%3E%3Ccircle cx='44' cy='48' r='8' fill='%231d2a57'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M49 88C22 66 8 48 13 28 20 10 42 12 50 32 57 10 82 9 88 28 93 50 72 68 46 90' fill='%23ff94c6' stroke='%2326235c' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;color-scheme:light;font:600 18px/1.2 Fredoka,"Arial Rounded MT Bold",Arial,sans-serif;display:flex;flex-direction:column;background:#fff;color:#2b1c4d}
@@ -15,7 +15,8 @@ h1{margin:0;text-align:center;font-size:clamp(30px,5vw,46px);padding:clamp(14px,
 main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
 a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-decoration:none;overflow:hidden;color:#fff;min-height:0}
 a:focus-visible{outline:6px solid #2b1c4d;outline-offset:-10px}
-.o{background:linear-gradient(#3fb3e0,#bfeaf2 72%,#2f9450 72% 90%,#e0b27a 90%)}
+.o{color:#26235c;background:linear-gradient(90deg,#0000 7%,#ff9db8 7% calc(7% + 3px),#0000 calc(7% + 3px)),repeating-linear-gradient(#0000 0 37px,#cfdff4 37px 39px) #fbfcff}
+.o b{font:400 clamp(66px,12vw,140px)/1 "Caveat Brush",cursive;text-shadow:none;rotate:-3deg}
 .g{background:linear-gradient(#ff8db6,#ffd0e0 72%,#a34fa0 72%)}
 b{font-weight:700;font-size:clamp(54px,10vw,120px);line-height:1;padding-top:4vh;text-shadow:0 5px 0 #1c7ba3}
 .g b{text-shadow:0 5px 0 #b02f66}
@@ -28,10 +29,12 @@ a:hover svg{transform:translateY(-6px)}
 <body>
 <h1>Who is playing?</h1>
 <main>
-<a class="o" href="train/"><b>Ori</b><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="#fff"><circle cx="300" cy="34" r="16"/><circle cx="272" cy="18" r="12"/></g><path d="M4 104h126v74H4z" fill="#8a3ab9"/><path d="M0 96h134v12H0z" fill="#fff"/><text x="67" y="158" text-anchor="middle" font-size="48" fill="#fff" font-family="Fredoka,Arial">ai</text><path d="M128 168h24" stroke="#1d2a57" stroke-width="7"/><path d="M148 56h76v122h-76z" fill="#d8352e"/><path d="M138 42h96v16h-96z" fill="#1d2a57"/><path d="M163 72h46v42h-46z" fill="#e6f5fb"/><path d="M224 98h88q20 0 20 24v56H224z" fill="#d8352e"/><path d="M224 98h88q14 0 18 12H224z" fill="#f0695f"/><path d="M284 58h32l-6 40h-20z" fill="#1d2a57"/><path d="M279 49h42v12h-42z" fill="#ffcf3f"/><path d="M148 158h184v20H148z" fill="#a8241f"/><path d="M330 178h26l-18-34h-8z" fill="#1d2a57"/><circle cx="332" cy="126" r="8" fill="#ffcf3f"/><g fill="#1d2a57" stroke="#fff" stroke-width="5"><circle cx="34" cy="188" r="17"/><circle cx="100" cy="188" r="17"/><circle cx="184" cy="181" r="25"/><circle cx="254" cy="187" r="18"/><circle cx="304" cy="187" r="18"/></g></svg></a>
+<a class="o" href="train/"><b>Ori</b><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true" id="o"></svg></a>
 <a class="g" href="gili/"><b>Gili</b><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true" id="g"></svg></a>
 </main>
 <script src="art.js"></script>
-<script>document.getElementById('g').innerHTML=[['cat',150,208,1.550],['crown',150,62,.85,[1,1,1,1,1,1]],['rat',275,208,1.050],['yum',222,212,.8]].map(ART.put).join('')</script>
+<script src="doodle.js"></script>
+<script>document.getElementById('o').innerHTML=[['heart','#ff94c6',118,48,128,-8],['crown','#ffe14f',22,20,84,-14],['star','#6fe0cf',262,18,74,12],['butterfly','#97e07f',28,128,76,-8],['shades','#cbabff',258,122,84,10],['bolt','#ffb765',222,164,46,10],['smile','#ffe14f',118,170,44,-10],['spiral','#7a3ccf',196,4,34,0]].map(([n,c,x,y,s,a])=>`<g transform="translate(${x} ${y}) rotate(${a} ${s/2} ${s/2})">${DOODLE(n,c,{attr:`width="${s}" height="${s}"`})}</g>`).join('');
+document.getElementById('g').innerHTML=[['cat',150,208,1.550],['crown',150,62,.85,[1,1,1,1,1,1]],['rat',275,208,1.050],['yum',222,212,.8]].map(ART.put).join('')</script>
 </body>
 </html>
