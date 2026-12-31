@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vowel Train</title>
-<meta name="description" content="משחקי אנגלית קצרים לתרגול צירופי התנועות ai, ay, ee, ea, oa">
+<meta name="description" content="Short English games for the vowel pairs ai, ay, ee, ea, oa">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#4dbde6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234dbde6'/%3E%3Cpath d='M8 24h26V12h18v34H8z' fill='%23d8352e'/%3E%3Cpath d='M38 17h10v10H38z' fill='%23fff'/%3E%3Ccircle cx='19' cy='48' r='8' fill='%231d2a57'/%3E%3Ccircle cx='44' cy='48' r='8' fill='%231d2a57'/%3E%3C/svg%3E">
@@ -209,20 +209,20 @@ const W=[
 const P=['ai','ay','ee','ea','oa'];
 const HEX={ai:'#d8352e',ay:'#cc5a06',ee:'#1b8147',ea:'#1f63cc',oa:'#8a3ab9'};
 const TIP={
-ai:['נשמע כמו השם של האות A. בדרך כלל באמצע המילה.','rain, train, snail'],
-ay:['נשמע בדיוק כמו ai, אבל בדרך כלל בסוף המילה או בסוף הברה.','day, play, holiday'],
-ee:['צליל ארוך, כמו השם של האות E.','tree, sheep, green'],
-ea:['במילים שלנו נשמע בדיוק כמו ee. לכן צריך לזכור איך כותבים.','sea, leaf, teacher'],
-oa:['נשמע כמו השם של האות O. בדרך כלל באמצע המילה.','boat, goat, road']};
+ai:['Says the name of the letter A. Usually in the middle of a word.','rain, train, snail'],
+ay:['Sounds just like ai, but usually at the end of a word or syllable.','day, play, holiday'],
+ee:['A long sound. Says the name of the letter E.','tree, sheep, green'],
+ea:['In our words it sounds just like ee, so remember the spelling.','sea, leaf, teacher'],
+oa:['Says the name of the letter O. Usually in the middle of a word.','boat, goat, road']};
 const G=[
-{id:'sort',c:'ai',n:'Load the wagons',d:'גוררים כל מילה לקרון הנכון',goal:20,m:'למיין 20 מילים',pic:'<i>rain</i> → ai'},
-{id:'find',c:'ea',n:'Circle the pair',d:'מוצאים את צירוף התנועות במילה',goal:20,m:'להקיף ב־20 מילים',pic:'t<i class="o">ea</i>m'},
-{id:'miss',c:'ee',n:'Missing letters',d:'איזה צירוף חסר במילה?',goal:20,m:'להשלים 20 מילים',pic:'sh<i class="g">??</i>p'},
-{id:'pop',c:'oa',n:'Balloon pop',d:'מפוצצים רק את הבלונים הנכונים',goal:30,m:'לפוצץ 30 בלונים',pic:'<i class="b">boat</i><i class="b">road</i>'},
-{id:'mem',c:'ay',n:'Memory',d:'מילה באנגלית והפירוש שלה',goal:18,m:'למצוא 18 זוגות',pic:'<i>tree</i><i>עץ</i>'},
-{id:'spell',c:'ai',n:'Listen and build',d:'שומעים מילה ובונים אותה מאותיות',goal:16,m:'לבנות 16 מילים',pic:'<i>g</i><i>oa</i><i>t</i>'},
-{id:'sent',c:'ea',n:'Finish the sentence',d:'בוחרים מילה שמתאימה למשפט',goal:16,m:'להשלים 16 משפטים',pic:'I <i class="g">eat</i> !'},
-{id:'book',c:'ee',n:'My words',d:'כל המילים מהדפים, עם פירוש והקראה',pic:'<i>A</i><i>B</i><i>C</i>'}];
+{id:'sort',c:'ai',n:'Load the wagons',d:'Drag each word to the right wagon',goal:20,m:'sort 20 words',pic:'<i>rain</i> → ai'},
+{id:'find',c:'ea',n:'Circle the pair',d:'Find the vowel pair in the word',goal:20,m:'circle 20 pairs',pic:'t<i class="o">ea</i>m'},
+{id:'miss',c:'ee',n:'Missing letters',d:'Which vowel pair is missing?',goal:20,m:'complete 20 words',pic:'sh<i class="g">??</i>p'},
+{id:'pop',c:'oa',n:'Balloon pop',d:'Pop only the right balloons',goal:30,m:'pop 30 balloons',pic:'<i class="b">boat</i><i class="b">road</i>'},
+{id:'mem',c:'ay',n:'Memory',d:'Match each word with its meaning',goal:18,m:'find 18 pairs',pic:'<i>tree</i><i>עץ</i>'},
+{id:'spell',c:'ai',n:'Listen and build',d:'Hear a word, then build it',goal:16,m:'build 16 words',pic:'<i>g</i><i>oa</i><i>t</i>'},
+{id:'sent',c:'ea',n:'Finish the sentence',d:'Choose the word that fits',goal:16,m:'finish 16 sentences',pic:'I <i class="g">eat</i> !'},
+{id:'book',c:'ee',n:'My words',d:'See and hear every word',pic:'<i>A</i><i>B</i><i>C</i>'}];
 
 // ---------- saved progress ----------
 const KEY='vowel-train';
@@ -281,7 +281,7 @@ function train(){
  const w=P.map((p,i)=>{const x=6+i*150;
   const crit=got.map((d,k)=>d&&SPOT[k]===i?`<g transform="translate(${x+(SPOT.some((s,m)=>m!==k&&got[m]&&s===i)?(k<5?40:98):70)} 92)">${CRIT[k]}</g>`:'').join('');
   return`<g class="wagon" tabindex="0" role="button" data-p="${p}" aria-label="${p}">${crit}<path d="M${x+138} 170h14" stroke="#1d2a57" stroke-width="7"/><path class="body" d="M${x} 104h138v64q0 12-12 12H${x+12}q-12 0-12-12z" fill="${HEX[p]}"/><path d="M${x} 158h138v10q0 12-12 12H${x+12}q-12 0-12-12z" fill="#1d2a57" opacity=".22"/><path d="M${x-3} 100h144v11H${x-3}z" fill="#fff"/><text x="${x+69}" y="153" text-anchor="middle" font-size="46" font-weight="700" fill="#fff" font-family="Fredoka,Arial">${p}</text>${wh(x+32)}${wh(x+106)}</g>`}).join('');
- return`<svg viewBox="0 0 960 216" role="group" aria-label="רכבת עם חמישה קרונות"><g fill="#fff"><circle class="puff" cx="905" cy="38" r="17"/><circle class="puff" cx="905" cy="38" r="17" style="animation-delay:-1s"/><circle class="puff" cx="905" cy="38" r="17" style="animation-delay:-2s"/></g>${w}
+ return`<svg viewBox="0 0 960 216" role="group" aria-label="A train with five wagons"><g fill="#fff"><circle class="puff" cx="905" cy="38" r="17"/><circle class="puff" cx="905" cy="38" r="17" style="animation-delay:-1s"/><circle class="puff" cx="905" cy="38" r="17" style="animation-delay:-2s"/></g>${w}
  <path d="M762 60h72v120h-72z" fill="#d8352e"/><path d="M752 46h92v16h-92z" fill="#1d2a57"/><path d="M776 74h44v40h-44z" fill="#e6f5fb"/><path d="M834 98h84q20 0 20 24v58H834z" fill="#d8352e"/><path d="M834 98h84q14 0 18 12H834z" fill="#f0695f"/><path d="M890 58h30l-5 40h-20z" fill="#1d2a57"/><path d="M885 50h40v11h-40z" fill="#ffcf3f"/><path d="M852 84q10-14 20 0v14h-20z" fill="#ffcf3f"/><path d="M762 160h176v20H762z" fill="#a8241f"/><path d="M936 180h22l-16-32h-6z" fill="#1d2a57"/><circle cx="937" cy="125" r="8" fill="#ffcf3f"/>${wh(796,26)}${wh(864,19)}${wh(912,19)}</svg>`}
 const pine=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 0h12v34H-6z" fill="#7a4a2b"/><circle cy="-24" r="38" fill="#1b8147"/><path d="M0-62a38 38 0 010 76 46 46 0 000-76z" fill="#136537"/></g>`;
 const SCENE=`<svg class="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#3fb3e0"/><stop offset="1" stop-color="#bfeaf2"/></linearGradient><linearGradient id="se" x2="0" y2="1"><stop stop-color="#2f8fd0"/><stop offset="1" stop-color="#1f63b0"/></linearGradient></defs>
@@ -299,22 +299,22 @@ ${pine(1080,350,1.100)}${pine(1150,372,.8)}${pine(690,378,.75)}
 // ---------- screens ----------
 function home(){
  const done=G.filter(missionDone).length;
- app.innerHTML=`<div class="hero">${SCENE}<header><h1 lang="en">Vowel Train</h1><p>משחקים קצרים עם המילים מהדפים</p></header><a class="rnd switch" href="../" aria-label="החלפת שחקנית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.500"/><path d="M2 20q0-7 6-7t6 7"/><circle cx="17" cy="9.500" r="2.800"/><path d="M17.500 14.500q4.500 0 4.500 5.500"/></svg></a><div class="rails"></div><div class="trainwrap">${train()}</div></div>
- <div class="wrap"><div class="tip" aria-live="polite" id="tip"><p>לחצי על קרון כדי לשמוע איך הצירוף נשמע. ${done?`<b>${done===7?'כל 7 הנוסעים כבר על הרכבת!':`כבר עלו לרכבת ${done} מתוך 7 נוסעים.`}</b>`:'<b>על כל משימה שמסיימים עולה נוסע לרכבת.</b>'}</p></div>
- <div class="bar"><h2>במה משחקים?</h2><div class="levels" role="group" aria-label="בחירת דף">${[[1,'דף קל'],[2,'דף מתקדם'],[3,'הכול יחד']].map(([l,t])=>`<button data-l="${l}" aria-pressed="${S.level===l}">${t}</button>`).join('')}</div></div>
- <div class="games">${G.map(g=>{const c=Math.min(S.count[g.id]||0,g.goal||0);return`<button class="game ${g.c}" data-g="${g.id}"><span class="pic" aria-hidden="true">${g.pic}</span><span class="txt"><h3 lang="en" style="text-align:right">${g.n}</h3><p>${g.d}</p>${g.goal?`<span class="mis">${missionDone(g)?'המשימה הושלמה, נוסע חדש ברכבת!':`משימה: ${g.m} (<bdi>${c}/${g.goal}</bdi>)`}<span class="meter" style="display:block"><i style="width:${c/g.goal*100}%"></i></span></span>`:`<span class="mis">${W.length} מילים</span>`}</span></button>`}).join('')}</div></div>`;
+ app.innerHTML=`<div class="hero">${SCENE}<header><h1 lang="en">Vowel Train</h1><p>Quick games with your words</p></header><a class="rnd switch" href="../" aria-label="Change player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.500"/><path d="M2 20q0-7 6-7t6 7"/><circle cx="17" cy="9.500" r="2.800"/><path d="M17.500 14.500q4.500 0 4.500 5.500"/></svg></a><div class="rails"></div><div class="trainwrap">${train()}</div></div>
+ <div class="wrap"><div class="tip" aria-live="polite" id="tip"><p>Tap a wagon to hear its sound. ${done?`<b>${done===7?'All 7 passengers are on board!':`${done} of 7 passengers are on board.`}</b>`:'<b>Finish a mission and a passenger gets on.</b>'}</p></div>
+ <div class="bar"><h2>Pick a game</h2><div class="levels" role="group" aria-label="Choose a level">${[[1,'Level 1'],[2,'Level 2'],[3,'All words']].map(([l,t])=>`<button data-l="${l}" aria-pressed="${S.level===l}">${t}</button>`).join('')}</div></div>
+ <div class="games">${G.map(g=>{const c=Math.min(S.count[g.id]||0,g.goal||0);return`<button class="game ${g.c}" data-g="${g.id}"><span class="pic" aria-hidden="true">${g.pic}</span><span class="txt"><h3 lang="en">${g.n}</h3><p>${g.d}</p>${g.goal?`<span class="mis">${missionDone(g)?'Mission complete!':`Mission: ${g.m} (${c}/${g.goal})`}<span class="meter" style="display:block"><i style="width:${c/g.goal*100}%"></i></span></span>`:`<span class="mis">${W.length} words</span>`}</span></button>`}).join('')}</div></div>`;
  $$('[data-g]').forEach(b=>b.onclick=()=>location.hash=b.dataset.g);
  $$('[data-l]').forEach(b=>b.onclick=()=>{S.level=+b.dataset.l;save();$$('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  $$('.wagon').forEach(w=>{const f=()=>{const p=w.dataset.p;$('#tip').className='tip '+p;$('#tip').innerHTML=`<b class="pair" lang="en">${p}</b><p>${TIP[p][0]}<br><b lang="en">${TIP[p][1]}</b></p>`;say(TIP[p][1])};w.onclick=f;w.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
 }
 function frame(title,sub,body,prog=true){
- app.innerHTML=`<div class="play"><div class="top"><button class="rnd" id="home" aria-label="חזרה למסך הראשי">${I.back}</button><div class="track" ${prog?'':'style="visibility:hidden"'}>${I.loco}</div><button class="rnd" id="snd"></button></div><div class="ask"><h2 lang="en">${title}</h2><p>${sub}</p></div>${body}</div>`;
+ app.innerHTML=`<div class="play"><div class="top"><button class="rnd" id="home" aria-label="Home">${I.back}</button><div class="track" ${prog?'':'style="visibility:hidden"'}>${I.loco}</div><button class="rnd" id="snd"></button></div><div class="ask"><h2 lang="en">${title}</h2><p>${sub}</p></div>${body}</div>`;
  $('#home').onclick=()=>location.hash='';
- const s=$('#snd'),d=()=>{s.innerHTML=S.sound?I.on:I.off;s.setAttribute('aria-label',S.sound?'השתקת צלילים':'הפעלת צלילים')};d();
+ const s=$('#snd'),d=()=>{s.innerHTML=S.sound?I.on:I.off;s.setAttribute('aria-label',S.sound?'Turn sounds off':'Turn sounds on')};d();
  s.onclick=()=>{S.sound=!S.sound;save();d()};
 }
 const progress=f=>{const t=$('.track svg');if(t)t.style.left=`calc((100% - 46px)*${f})`};
-const sayBtn=(t='השמעה')=>`<button class="say" id="say">${I.on}${t}</button>`;
+const sayBtn=(t='Listen')=>`<button class="say" id="say">${I.on}${t}</button>`;
 const note=(t,ok)=>{const n=$('.note');if(n)n.innerHTML=t};
 const gameOf=id=>G.find(g=>g.id===id);
 
@@ -331,10 +331,10 @@ function round(id,n,title,sub,draw){
 function finish(id,ok,total,miss,before,text){
  run++;synth&&synth.cancel();
  const r=ok/total,st=r>=.85?3:r>=.55?2:1,g=gameOf(id),won=!before&&missionDone(g),k=G.indexOf(g);
- frame(st===3?'Amazing!':st===2?'Great job!':'Good start!',text||`הצלחת בניסיון ראשון ב־${ok} מתוך ${total}`,`<div class="stage"><div class="stars" role="img" aria-label="${st} כוכבים מתוך 3">${[1,2,3].map(x=>star(x<=st)).join('')}</div>
- ${won?`<div class="card"><svg viewBox="-34 -50 68 86" width="110" height="130" aria-hidden="true">${CRIT[k]}</svg><p class="he">המשימה הושלמה! נוסע חדש עלה לרכבת</p></div>`:''}
- ${miss.length?`<div class="card"><p class="he">מילים ששווה לשמוע שוב</p><div class="chips">${miss.map(o=>`<button class="chip" data-w="${o.w}"><b lang="en">${o.w}</b> · ${o.he}</button>`).join('')}</div></div>`:''}
- <div class="row"><button class="btn" id="again">עוד סיבוב</button><button class="btn alt" id="other">משחק אחר</button></div></div>`,false);
+ frame(st===3?'Amazing!':st===2?'Great job!':'Good start!',text||`${ok} of ${total} right on the first try`,`<div class="stage"><div class="stars" role="img" aria-label="${st} of 3 stars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>
+ ${won?`<div class="card"><svg viewBox="-34 -50 68 86" width="110" height="130" aria-hidden="true">${CRIT[k]}</svg><p class="he">Mission complete! A new passenger is on board</p></div>`:''}
+ ${miss.length?`<div class="card"><p class="he">Words to hear again</p><div class="chips">${miss.map(o=>`<button class="chip" data-w="${o.w}"><b lang="en">${o.w}</b> · <bdi lang="he">${o.he}</bdi></button>`).join('')}</div></div>`:''}
+ <div class="row"><button class="btn" id="again">Play again</button><button class="btn alt" id="other">Other games</button></div></div>`,false);
  $$('[data-w]').forEach(b=>b.onclick=()=>say(b.dataset.w));
  $('#again').onclick=()=>{run++;SCREENS[id]()};$('#other').onclick=()=>location.hash='';
  later(toot,150);
@@ -343,12 +343,12 @@ function finish(id,ok,total,miss,before,text){
 }
 
 const SCREENS={
-sort(){round('sort',10,'Load the wagons','גררי את המילה לקרון הנכון, או לחצי על הקרון',(o,ans,st,prev)=>{
- st.innerHTML=`<div class="card drag"><div class="word" lang="en">${o.w}</div><div class="he">${o.he}</div></div><p class="note"></p><div class="wagons">${P.map(p=>`<button class="wag ${p}" data-p="${p}">${p}${prev.filter(x=>x.p===p).map(x=>`<small>${x.w}</small>`).join('')}</button>`).join('')}</div>`;
+sort(){round('sort',10,'Load the wagons','Drag the word to its wagon, or tap the wagon',(o,ans,st,prev)=>{
+ st.innerHTML=`<div class="card drag"><div class="word" lang="en">${o.w}</div><div class="he" lang="he" dir="rtl">${o.he}</div></div><p class="note"></p><div class="wagons">${P.map(p=>`<button class="wag ${p}" data-p="${p}">${p}${prev.filter(x=>x.p===p).map(x=>`<small>${x.w}</small>`).join('')}</button>`).join('')}</div>`;
  const card=$('.drag',st);let done=false;
  const choose=b=>{if(done)return;const p=b.dataset.p;card.style.transform='';
   if(p===o.p){done=true;card.style.visibility='hidden';b.insertAdjacentHTML('beforeend',`<small>${o.w}</small>`);note(praise());say(o.w);ans(true)}
-  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');note('עוד לא. חפשי במילה שתי אותיות תנועה צמודות');ans(false)}};
+  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');note('Not yet. Look for two vowels side by side');ans(false)}};
  $$('.wag',st).forEach(b=>b.onclick=()=>choose(b));
  // the drag is followed on the whole window, so it always ends, wherever the finger or mouse is let go
  let stop=null;const under=e=>$$('.wag',st).find(b=>{const r=b.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top-20&&e.clientY<r.bottom+20});
@@ -359,69 +359,69 @@ sort(){round('sort',10,'Load the wagons','גררי את המילה לקרון ה
   on('pointerup',v=>{drop();const u=under(v);if(u)choose(u);else if(Math.abs(v.clientX-sx)+Math.abs(v.clientY-sy)<8)say(o.w)})};
 })},
 
-find(){round('find',10,'Circle the pair','לחצי על שתי האותיות של צירוף התנועות',(o,ans,st)=>{
+find(){round('find',10,'Circle the pair','Tap the two letters of the vowel pair',(o,ans,st)=>{
  const at=parts(o)[2];
- st.innerHTML=`<div class="pairs" aria-label="הצירופים שלנו">${P.map(p=>`<span class="${p}">${p}</span>`).join('')}</div><div class="card"><div class="letters ${o.p}" style="--n:${o.w.length}" lang="en">${[...o.w].map((c,i)=>`<button data-i="${i}">${c}</button>`).join('')}</div><div class="he">${o.he}</div></div><p class="note"></p>`;
+ st.innerHTML=`<div class="pairs" aria-label="Our vowel pairs">${P.map(p=>`<span class="${p}">${p}</span>`).join('')}</div><div class="card"><div class="letters ${o.p}" style="--n:${o.w.length}" lang="en">${[...o.w].map((c,i)=>`<button data-i="${i}">${c}</button>`).join('')}</div><div class="he" lang="he" dir="rtl">${o.he}</div></div><p class="note"></p>`;
  const L=$$('.letters button',st);let a=-1,done=false;
  L.forEach((b,i)=>b.onclick=()=>{if(done)return;
-  if(a<0){a=i;b.classList.add('sel');note('ועכשיו האות השנייה');return}
+  if(a<0){a=i;b.classList.add('sel');note('Now tap the second letter');return}
   L.forEach(x=>x.classList.remove('sel'));
   if(a===i){a=-1;note('');return}
   const lo=Math.min(a,i),hi=Math.max(a,i);a=-1;
   if(lo===at&&hi===at+1){done=true;L[lo].classList.add('hit');L[hi].classList.add('hit');
    const x=L[lo].offsetLeft,w=L[hi].offsetLeft+L[hi].offsetWidth-x,h=L[lo].offsetHeight,s=`<svg style="left:${x-6}px;top:${L[lo].offsetTop}px" width="${w+12}" height="${h}"><ellipse pathLength="100" cx="${w/2+6}" cy="${h/2+3}" rx="${w/2+4}" ry="${h/2-5}" stroke="${HEX[o.p]}"/></svg>`;
    $('.letters',st).insertAdjacentHTML('beforeend',s);note(praise());say(o.w);ans(true)}
-  else{note(o.w.slice(lo,hi+1)==='ou'?'גם ou הוא צירוף, אבל כאן מחפשים אחד מהחמישה שלמעלה':hi-lo>1?'שתי האותיות צריכות להיות צמודות':'זה לא אחד מהחמישה שלמעלה. נסי שוב');ans(false)}});
+  else{note(o.w.slice(lo,hi+1)==='ou'?'ou is a pair too, but find one of the five above':hi-lo>1?'The two letters must be side by side':'That is not one of the five above. Try again');ans(false)}});
 })},
 
-miss(){round('miss',10,'Missing letters','איזה צירוף חסר?',(o,ans,st)=>{
+miss(){round('miss',10,'Missing letters','Which vowel pair is missing?',(o,ans,st)=>{
  const [a,b]=parts(o);
- st.innerHTML=`<div class="card"><div class="emo" aria-hidden="true">${o.e}</div><div class="word" lang="en">${a}<span class="gap ${o.p}">&nbsp;</span>${b}</div><div class="he">${o.he}</div>${sayBtn()}</div><p class="note"></p><div class="opts">${P.map(p=>`<button class="opt ${p}" data-p="${p}">${p}</button>`).join('')}</div>`;
+ st.innerHTML=`<div class="card"><div class="emo" aria-hidden="true">${o.e}</div><div class="word" lang="en">${a}<span class="gap ${o.p}">&nbsp;</span>${b}</div><div class="he" lang="he" dir="rtl">${o.he}</div>${sayBtn()}</div><p class="note"></p><div class="opts">${P.map(p=>`<button class="opt ${p}" data-p="${p}">${p}</button>`).join('')}</div>`;
  $('#say').onclick=()=>say(o.w);later(()=>say(o.w),250);let done=false;
  $$('.opt',st).forEach(x=>x.onclick=()=>{if(done||x.classList.contains('no'))return;const p=x.dataset.p;
   if(p===o.p){done=true;$('.gap',st).textContent=p;note(praise());ans(true)}
-  else{x.classList.add('no');const same=[['ai','ay'],['ee','ea']].some(s=>s.includes(p)&&s.includes(o.p));note(same?'הצליל נכון! אבל במילה הזאת כותבים אותו אחרת':'הקשיבי שוב לצליל');ans(false)}});
+  else{x.classList.add('no');const same=[['ai','ay'],['ee','ea']].some(s=>s.includes(p)&&s.includes(o.p));note(same?'Right sound! But this word is spelled another way':'Listen to the sound again');ans(false)}});
 })},
 
-spell(){round('spell',8,'Listen and build','הקשיבי ובני את המילה מהאותיות',(o,ans,st)=>{
+spell(){round('spell',8,'Listen and build','Listen, then build the word',(o,ans,st)=>{
  const [a,b]=parts(o),near={ai:'ay',ay:'ai',ee:'ea',ea:'ee',oa:'ea'}[o.p];
  const T=shuffle([...a,...b,o.p,near]),need=a.length+b.length+1;let got=[],done=false;
- st.innerHTML=`<div class="card"><div class="emo" aria-hidden="true">${o.e}</div><div class="he">${o.he}</div>${sayBtn('לשמוע שוב')}<div class="slots" style="margin-top:16px" lang="en"></div></div><p class="note"></p><div class="opts">${T.map((t,i)=>`<button class="tile ${t.length>1?'p':''}" data-i="${i}">${t}</button>`).join('')}</div><button class="btn alt" id="undo">מחיקה</button>`;
+ st.innerHTML=`<div class="card"><div class="emo" aria-hidden="true">${o.e}</div><div class="he" lang="he" dir="rtl">${o.he}</div>${sayBtn('Listen again')}<div class="slots" style="margin-top:16px" lang="en"></div></div><p class="note"></p><div class="opts">${T.map((t,i)=>`<button class="tile ${t.length>1?'p':''}" data-i="${i}">${t}</button>`).join('')}</div><button class="btn alt" id="undo">Undo</button>`;
  const B=$$('.tile',st),paint=()=>{$('.slots',st).innerHTML=Array.from({length:need},(_,i)=>`<span class="slot ${got[i]!=null&&T[got[i]].length>1?'p':''}">${got[i]!=null?T[got[i]]:''}</span>`).join('');B.forEach((x,i)=>x.disabled=got.includes(i))};
  paint();$('#say').onclick=()=>say(o.w);later(()=>say(o.w),300);
  $('#undo').onclick=()=>{if(!done&&got.length){got.pop();paint();note('')}};
  B.forEach((x,i)=>x.onclick=()=>{if(done||got.length>=need)return;got.push(i);paint();if(got.length<need)return;
   const w=got.map(k=>T[k]).join('');let k=0,s='';while(k<need&&o.w.startsWith(s+T[got[k]])){s+=T[got[k]];k++}
   if(w===o.w){done=true;note(praise());say(o.w);ans(true)}
-  else{ans(false);const wrong=w===a+near+b;note(wrong?'כמעט! הצירוף השני הוא הנכון כאן':k?'ההתחלה נכונה! המשיכי משם':'הקשיבי שוב, באיזה צליל המילה מתחילה?');
+  else{ans(false);const wrong=w===a+near+b;note(wrong?'Almost! Use the other vowel pair':k?'Good start! Go on from there':'Listen again. What is the first sound?');
    later(()=>{got=got.slice(0,k);paint()},900)}});
 })},
 
-sent(){round('sent',8,'Finish the sentence','איזו מילה מתאימה למשפט?',(o,ans,st)=>{
+sent(){round('sent',8,'Finish the sentence','Which word fits the sentence?',(o,ans,st)=>{
  const [a,b]=o.s.split('_'),fill=a?o.w:o.w[0].toUpperCase()+o.w.slice(1);
- st.innerHTML=`<div class="card" style="width:100%"><div class="sentence" lang="en">${a}<span class="gap ${o.p}">&nbsp;</span>${b}</div>${sayBtn('להקריא את המשפט')}</div><p class="note"></p><div class="opts">${shuffle([o.w,...o.bad]).map(w=>`<button class="opt w" data-w="${w}">${w}</button>`).join('')}</div>`;
+ st.innerHTML=`<div class="card" style="width:100%"><div class="sentence" lang="en">${a}<span class="gap ${o.p}">&nbsp;</span>${b}</div>${sayBtn('Read the sentence')}</div><p class="note"></p><div class="opts">${shuffle([o.w,...o.bad]).map(w=>`<button class="opt w" data-w="${w}">${w}</button>`).join('')}</div>`;
  let done=false;$('#say').onclick=()=>say(done?a+o.w+b:a+' ... '+b);
  $$('.opt',st).forEach(x=>x.onclick=()=>{if(done||x.classList.contains('no'))return;const w=x.dataset.w;
   if(w===o.w){done=true;x.classList.add('yes');$('.gap',st).textContent=fill;note(praise());say(o.w);ans(true)}
-  else{x.classList.add('no');const v=W.find(z=>z.w===w);note(`<bdi lang="en">${w}</bdi> זה ${v.he}. נסי מילה אחרת`);ans(false)}});
+  else{x.classList.add('no');const v=W.find(z=>z.w===w);note(`${w} = <bdi lang="he">${v.he}</bdi>. Try another word`);ans(false)}});
 })},
 
 mem(){
  const q=pick(6),before=missionDone(gameOf('mem')),cards=shuffle(q.flatMap(o=>[{o,en:1},{o,en:0}]));let open=[],found=0,tries=0;const miss=new Set(),seen=new Set();
- frame('Memory','מצאי לכל מילה את הפירוש שלה',`<div class="stage"><div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="קלף ${i+1}">${I.loco}</button>`).join('')}</div><p class="note"></p></div>`);progress(0);
- const B=$$('.mc'),hide=i=>{B[i].className='mc';B[i].innerHTML=I.loco;B[i].setAttribute('aria-label',`קלף ${i+1}`)};
+ frame('Memory','Find each word and its meaning',`<div class="stage"><div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="card ${i+1}">${I.loco}</button>`).join('')}</div><p class="note"></p></div>`);progress(0);
+ const B=$$('.mc'),hide=i=>{B[i].className='mc';B[i].innerHTML=I.loco;B[i].setAttribute('aria-label',`card ${i+1}`)};
  B.forEach((b,i)=>b.onclick=()=>{if(open.length>1||open.includes(i)||b.classList.contains('done'))return;const c=cards[i];
   b.classList.add('up');b.removeAttribute('aria-label');b.innerHTML=c.en?`<span lang="en">${c.o.w}</span>`:`<span class="e" aria-hidden="true">${c.o.e}</span>${c.o.he}`;if(c.en)say(c.o.w);
   open.push(i);if(open.length<2)return;tries++;const [x,y]=open;
-  if(cards[x].o===cards[y].o){[x,y].forEach(k=>B[k].classList.add('done'));open=[];found++;count('mem');record(c.o,true);ding();note(praise());progress(found/6);if(found===6)later(()=>finish('mem',tries<=13?6:tries<=19?4:2,6,[],before,`מצאת את כל הזוגות ב־${tries} ניסיונות`),1100)}
+  if(cards[x].o===cards[y].o){[x,y].forEach(k=>B[k].classList.add('done'));open=[];found++;count('mem');record(c.o,true);ding();note(praise());progress(found/6);if(found===6)later(()=>finish('mem',tries<=13?6:tries<=19?4:2,6,[],before,`You found every pair in ${tries} tries`),1100)}
   else later(()=>{hide(x);hide(y);open=[]},1200)});
 },
 
 pop(){
  const before=missionDone(gameOf('pop')),order=shuffle(P).slice(0,3),LEN=45;let t=0,phase=-1,hits=0,bad=0,spawn=0,lane=-1,last=0;const live=new Set(),miss=new Set();
- frame('Balloon pop','פוצצי רק את המילים עם הצירוף הזה','<div class="hud"><b lang="en"></b><span id="sc"></span></div><div class="arena"></div>');
+ frame('Balloon pop','Pop only the words with this vowel pair','<div class="hud"><b lang="en"></b><span id="sc"></span></div><div class="arena"></div>');
  const ar=$('.arena'),me=run,hud=$('.hud b'),sc=$('#sc');
- const score=()=>sc.textContent=`${hits} בלונים · נשארו ${Math.max(0,Math.ceil(LEN-t))} שניות`;
+ const score=()=>sc.textContent=`${hits} popped · ${Math.max(0,Math.ceil(LEN-t))} seconds left`;
  const add=()=>{const tar=order[phase],on=[...live].map(x=>x.o.w),good=Math.random()<.5;
   const c=shuffle(pool().filter(o=>(o.p===tar)===good&&!on.includes(o.w)))[0];if(!c)return;
   const wide=S.level===1?104:150,n=Math.max(2,Math.floor(ar.clientWidth/wide)),cw=ar.clientWidth/n;let l;do l=Math.random()*n|0;while(l===lane);lane=l;
@@ -437,13 +437,13 @@ pop(){
   if((spawn-=dt)<=0){add();spawn=.85}
   live.forEach(b=>{b.y-=b.v*dt;b.place();if(b.y<-130){live.delete(b);b.el.remove()}});
   score();progress(Math.min(1,t/LEN));
-  if(t>=LEN)return finish('pop',Math.max(0,hits-bad)>=16?3:Math.max(0,hits-bad)>=9?2:1,3,[...miss].slice(0,6),before,`פוצצת ${hits} בלונים נכונים`);
+  if(t>=LEN)return finish('pop',Math.max(0,hits-bad)>=16?3:Math.max(0,hits-bad)>=9?2:1,3,[...miss].slice(0,6),before,`You popped ${hits} right balloons`);
   requestAnimationFrame(loop)};
  requestAnimationFrame(loop);
 },
 
 book(){
- frame('My words','לחצי על מילה כדי לשמוע אותה',`<div class="book">${P.map(p=>`<section class="${p}"><h3>${p}</h3>${W.filter(o=>o.p===p).map(o=>{const [a,b]=parts(o);return`<button data-w="${o.w}"><b lang="en">${a}<em>${p}</em>${b}</b><span>${o.he}</span></button>`}).join('')}</section>`).join('')}</div>`,false);
+ frame('My words','Tap a word to hear it',`<div class="book">${P.map(p=>`<section class="${p}"><h3>${p}</h3>${W.filter(o=>o.p===p).map(o=>{const [a,b]=parts(o);return`<button data-w="${o.w}"><b lang="en">${a}<em>${p}</em>${b}</b><span lang="he">${o.he}</span></button>`}).join('')}</section>`).join('')}</div>`,false);
  $$('[data-w]').forEach(b=>b.onclick=()=>say(b.dataset.w));
 }};
 
