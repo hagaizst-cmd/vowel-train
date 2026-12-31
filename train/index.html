@@ -350,10 +350,13 @@ sort(){round('sort',10,'Load the wagons','גררי את המילה לקרון ה
   if(p===o.p){done=true;card.style.visibility='hidden';b.insertAdjacentHTML('beforeend',`<small>${o.w}</small>`);note(praise());say(o.w);ans(true)}
   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');note('עוד לא. חפשי במילה שתי אותיות תנועה צמודות');ans(false)}};
  $$('.wag',st).forEach(b=>b.onclick=()=>choose(b));
- let sx,sy,on=false;const under=e=>$$('.wag',st).find(b=>{const r=b.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top-20&&e.clientY<r.bottom+20});
- card.onpointerdown=e=>{if(done)return;on=true;sx=e.clientX;sy=e.clientY;card.setPointerCapture(e.pointerId)};
- card.onpointermove=e=>{if(!on)return;card.style.transform=`translate(${e.clientX-sx}px,${e.clientY-sy}px) scale(.8)`;const u=under(e);$$('.wag',st).forEach(b=>b.classList.toggle('over',b===u))};
- card.onpointerup=card.onpointercancel=e=>{if(!on)return;on=false;$$('.wag',st).forEach(b=>b.classList.remove('over'));card.style.transform='';const u=e.type==='pointerup'&&under(e);if(u)choose(u);else if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)<8)say(o.w)};
+ // the drag is followed on the whole window, so it always ends, wherever the finger or mouse is let go
+ let stop=null;const under=e=>$$('.wag',st).find(b=>{const r=b.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top-20&&e.clientY<r.bottom+20});
+ const drop=()=>{if(stop)stop.abort();stop=null;$$('.wag',st).forEach(b=>b.classList.remove('over'));card.style.transform=''};
+ card.onpointerdown=e=>{if(done||e.button||(stop&&!e.isPrimary))return;drop();stop=new AbortController();const sx=e.clientX,sy=e.clientY,on=(t,f)=>addEventListener(t,v=>{if(v.pointerId===e.pointerId)f(v)},{signal:stop.signal});
+  on('pointermove',v=>{card.style.transform=`translate(${v.clientX-sx}px,${v.clientY-sy}px) scale(.8)`;const u=under(v);$$('.wag',st).forEach(b=>b.classList.toggle('over',b===u))});
+  on('pointercancel',drop);
+  on('pointerup',v=>{drop();const u=under(v);if(u)choose(u);else if(Math.abs(v.clientX-sx)+Math.abs(v.clientY-sy)<8)say(o.w)})};
 })},
 
 find(){round('find',10,'Circle the pair','לחצי על שתי האותיות של צירוף התנועות',(o,ans,st)=>{

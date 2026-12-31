@@ -227,17 +227,21 @@ match(){
   const set=(l,a,c)=>{l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',c[0]);l.setAttribute('y2',c[1])};
   const choose=x=>{items.forEach(i=>i.classList.remove('sel'));sel=x;if(x)x.classList.add('sel')};
   const join=(x,y)=>{choose(null);
-   if(val(x)===val(y)){const l=mk();l.setAttribute('class','ok');set(l,end(x),end(y));[x,y].forEach(i=>{i.classList.add('ok');i.disabled=true});if(!bad.has(val(x)))ok++;count('match');ding();note(praise());say(val(x));
+   if(val(x)===val(y)){const l=mk();l.setAttribute('class','ok');set(l,end(x),end(y));[x,y].forEach(i=>{i.classList.add('ok');i.setAttribute('aria-disabled','true')});if(!bad.has(val(x)))ok++;count('match');ding();note(praise());say(val(x));
     if(!--left){b++;later(board,1900)}}
    else{const w=kind(x)==='w'?x:y;bad.add(val(w));shake(x);shake(y);buzz();note('Try again!')}};
   const tap=x=>{if(sel&&sel!==x&&kind(sel)!==kind(x))join(sel,x);else choose(sel===x?null:x)};
+  // the drag is followed on the whole window, so it always ends, wherever the finger or mouse is let go
+  const drop=()=>{if(drag){drag.stop.abort();drag.l.remove();drag=null}};
+  const near=(x,e)=>{const d=i=>{const r=i.getBoundingClientRect();return Math.hypot(Math.max(r.left-e.clientX,0,e.clientX-r.right),Math.max(r.top-e.clientY,0,e.clientY-r.bottom))};
+   const y=items.filter(i=>!i.classList.contains('ok')&&kind(i)!==kind(x)).sort((a,b)=>d(a)-d(b))[0];return y&&d(y)<45?y:null};
   items.forEach(x=>{
-   x.onpointerdown=e=>{if(x.disabled||drag)return;x.setPointerCapture(e.pointerId);drag={x,l:mk(),sx:e.clientX,sy:e.clientY,moved:false}};
-   x.onpointermove=e=>{if(!drag||drag.x!==x)return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>10)drag.moved=true;if(drag.moved){const o=box.getBoundingClientRect();set(drag.l,end(x),[e.clientX-o.left,e.clientY-o.top])}};
-   x.onpointerup=x.onpointercancel=e=>{if(!drag||drag.x!==x)return;const d=drag;drag=null;d.l.remove();if(e.type!=='pointerup')return;
-    if(!d.moved)return tap(x);
-    const y=items.find(i=>{const r=i.getBoundingClientRect();return!i.disabled&&kind(i)!==kind(x)&&e.clientX>r.left-15&&e.clientX<r.right+15&&e.clientY>r.top&&e.clientY<r.bottom});if(y)join(x,y)};
-   x.onclick=e=>{if(e.detail===0)tap(x)}});
+   x.onpointerdown=e=>{if(e.button||x.classList.contains('ok'))return;if(drag&&!e.isPrimary)return;drop();
+    const d=drag={x,l:mk(),sx:e.clientX,sy:e.clientY,moved:false,stop:new AbortController()},on=(t,f)=>addEventListener(t,v=>{if(v.pointerId===e.pointerId)f(v)},{signal:d.stop.signal});
+    on('pointermove',v=>{if(Math.hypot(v.clientX-d.sx,v.clientY-d.sy)>10)d.moved=true;if(d.moved){const o=box.getBoundingClientRect();set(d.l,end(x),[v.clientX-o.left,v.clientY-o.top])}});
+    on('pointercancel',drop);
+    on('pointerup',v=>{drop();if(!d.moved)return tap(x);const y=near(x,v);if(y)join(x,y);else choose(x)})};
+   x.onclick=e=>{if(e.detail===0&&!x.classList.contains('ok'))tap(x)}});
  };board();
 },
 pick(){say(game('pick').say);round('pick',pick(PICK,8,'p'),([s,good,bad],ans,st)=>{
